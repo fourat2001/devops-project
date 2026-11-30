@@ -1,0 +1,28 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║           🚀 COMMANDE POUR LANCER LE PROJET 🚀               ║
+║                                                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+Ouvrez votre TERMINAL WSL UBUNTU et copiez-collez cette commande :
+
+┌───────────────────────────────────────────────────────────────┐
+│                                                               │
+│   cd /home/fourat/devops-project && bash clean-and-start.sh   │
+│                                                               │
+└───────────────────────────────────────────────────────────────┘
+
+Cette commande va :
+✅ Nettoyer tous les anciens conteneurs
+✅ Libérer tous les ports
+✅ Reconstruire les images
+✅ Démarrer tous les services
+✅ Tester automatiquement
+
+⏱️  Durée : 10-15 minutes
+
+Ensuite, allez sur : http://localhost:4200
+
+╔═══════════════════════════════════════════════════════════════╗
+║                     C'EST TOUT ! 🎉                          ║
+╚═══════════════════════════════════════════════════════════════╝
