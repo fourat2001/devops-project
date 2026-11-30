@@ -1,0 +1,32 @@
+# Fichier .dockerignore pour exclure certains fichiers du contexte Docker
+# Cela accélère le build et réduit la taille du contexte envoyé au daemon Docker
+
+# Répertoire target de Maven (fichiers compilés)
+target/
+
+# Fichiers IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Fichiers temporaires
+*.tmp
+*.bak
+*.swp
+*~
+
+# Git
+.git/
+.gitignore
+
+# Documentation
+README.md

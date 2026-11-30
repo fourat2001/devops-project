@@ -1,0 +1,55 @@
+<div class="product-list">
+  <h2>📦 Liste des Produits</h2>
+
+  <!-- Message de chargement -->
+  <div *ngIf="loading" class="loading">
+    ⏳ Chargement des produits...
+  </div>
+
+  <!-- Message d'erreur -->
+  <div *ngIf="errorMessage" class="alert alert-error">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Table des produits -->
+  <div *ngIf="!loading && !errorMessage">
+    <p *ngIf="products.length === 0" style="text-align: center; padding: 20px; color: #666;">
+      Aucun produit disponible. Créez-en un ci-dessus !
+    </p>
+
+    <table *ngIf="products.length > 0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nom</th>
+          <th>Description</th>
+          <th>Prix</th>
+          <th>Stock</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of products">
+          <td>{{ product.id }}</td>
+          <td>{{ product.name }}</td>
+          <td>{{ product.description || 'N/A' }}</td>
+          <td>{{ product.price | number:'1.2-2' }} €</td>
+          <td>
+            <span [style.color]="product.stock < 10 ? 'red' : 'green'">
+              {{ product.stock }}
+            </span>
+          </td>
+          <td>
+            <button class="btn btn-danger" (click)="deleteProduct(product.id)">
+              🗑️ Supprimer
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top: 20px; text-align: center; color: #666;">
+      Total : {{ products.length }} produit(s)
+    </div>
+  </div>
+</div>

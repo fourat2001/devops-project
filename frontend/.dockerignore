@@ -1,0 +1,40 @@
+# Fichier .dockerignore pour exclure certains fichiers du contexte Docker
+
+# Dépendances (seront installées dans le conteneur)
+node_modules/
+
+# Fichiers de build (seront générés dans le conteneur)
+dist/
+.angular/
+
+# Fichiers IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Tests et coverage
+coverage/
+.nyc_output/
+
+# Fichiers temporaires
+*.tmp
+*.bak
+
+# Git
+.git/
+.gitignore
+
+# Documentation
+README.md

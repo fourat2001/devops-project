@@ -1,0 +1,51 @@
+# ===================================
+# GITIGNORE - Projet DevOps
+# ===================================
+
+# Backend (Java/Maven)
+backend/target/
+backend/*.jar
+backend/*.war
+backend/*.class
+backend/.mvn/
+backend/mvnw
+backend/mvnw.cmd
+
+# Frontend (Angular/Node)
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/npm-debug.log*
+frontend/yarn-error.log*
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+
+# Système
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+
+# Variables d'environnement sensibles
+.env
+.env.local
+.env.*.local
+
+# Docker (optionnel, à commenter si vous voulez tracker docker-compose.override.yml)
+# docker-compose.override.yml
+
+# Fichiers temporaires
+*.tmp
+*.bak

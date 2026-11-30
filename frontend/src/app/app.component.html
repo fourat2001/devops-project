@@ -1,0 +1,16 @@
+<div class="container">
+  <h1>{{ title }}</h1>
+  
+  <!-- Message de bienvenue -->
+  <div style="text-align: center; margin-bottom: 30px;">
+    <p style="font-size: 18px; color: #666;">
+      🚀 Application de démonstration DevOps avec Docker, Jenkins et SonarQube
+    </p>
+  </div>
+
+  <!-- Formulaire de création/modification de produit -->
+  <app-product-form (productSaved)="productList.loadProducts()"></app-product-form>
+
+  <!-- Liste des produits -->
+  <app-product-list #productList></app-product-list>
+</div>

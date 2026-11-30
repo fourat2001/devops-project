@@ -1,0 +1,198 @@
+# ======================================
+# DOCKER COMPOSE - Configuration complète
+# ======================================
+# Ce fichier orchestre tous les services de l'application :
+# - Base de données MySQL
+# - Backend Spring Boot
+# - Frontend Angular
+
+# Version de la syntaxe Docker Compose
+version: '3.8'
+
+# ======================================
+# SERVICES
+# ======================================
+services:
+  
+  # ----------------------------------
+  # SERVICE 1 : Base de données MySQL
+  # ----------------------------------
+  db:
+    # Image officielle MySQL version 8
+    image: mysql:8.0
+    
+    # Nom du conteneur (facilite l'identification)
+    container_name: devops-db
+    
+    # Politique de redémarrage : toujours redémarrer le conteneur en cas d'arrêt
+    restart: always
+    
+    # Variables d'environnement pour configurer MySQL
+    environment:
+      # Mot de passe root de MySQL
+      MYSQL_ROOT_PASSWORD: rootpassword
+      # Nom de la base de données à créer automatiquement
+      MYSQL_DATABASE: devops_db
+      # Utilisateur MySQL (optionnel, on utilise root)
+      # MYSQL_USER: devops_user
+      # MYSQL_PASSWORD: devops_pass
+    
+    # VOLUMES : Persistance des données
+    # Les données MySQL sont stockées dans un volume Docker nommé
+    # Cela garantit que les données survivent à la suppression du conteneur
+    volumes:
+      - mysql-data:/var/lib/mysql
+    
+    # Ports exposés (optionnel, utile pour accéder à MySQL depuis l'hôte)
+    # Format : port_hôte:port_conteneur
+    ports:
+      - "3306:3306"
+    
+    # Réseau Docker auquel ce service est connecté
+    networks:
+      - app-network
+    
+    # Health check : vérifie que MySQL est prêt à accepter des connexions
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot password"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ----------------------------------
+  # SERVICE 2 : Backend Spring Boot
+  # ----------------------------------
+  backend:
+    # Construction de l'image à partir du Dockerfile dans ./backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    
+    # Nom du conteneur
+    container_name: devops-backend
+    
+    # Politique de redémarrage
+    restart: always
+    
+    # Variables d'environnement pour configurer le backend
+    environment:
+      # Host de la base de données (nom du service Docker "db")
+      DB_HOST: db
+      # Nom de la base de données
+      DB_NAME: devops_db
+      # Utilisateur MySQL
+      DB_USER: root
+      # Mot de passe MySQL
+      DB_PASSWORD: rootpassword
+      # Profil Spring Boot (optionnel)
+      SPRING_PROFILES_ACTIVE: prod
+    
+    # Ports exposés
+    # Le backend écoute sur le port 8080
+    ports:
+      - "8080:8080"
+    
+    # DEPENDS_ON : Ordre de démarrage des services
+    # Le backend attend que le service "db" soit démarré ET healthy
+    depends_on:
+      db:
+        condition: service_healthy
+    
+    # Réseau Docker
+    networks:
+      - app-network
+    
+    # Health check pour le backend
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:8080/api/products/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # ----------------------------------
+  # SERVICE 3 : Frontend Angular
+  # ----------------------------------
+  frontend:
+    # Construction de l'image à partir du Dockerfile dans ./frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    
+    # Nom du conteneur
+    container_name: devops-frontend
+    
+    # Politique de redémarrage
+    restart: always
+    
+    # Variables d'environnement (si nécessaire)
+    environment:
+      # URL de l'API backend (utilisée par Nginx comme proxy)
+      API_URL: http://backend:8080/api
+    
+    # Ports exposés
+    # Nginx (frontend) écoute sur le port 80
+    # Accessible depuis l'hôte via http://localhost:4200
+    ports:
+      - "4200:80"
+    
+    # DEPENDS_ON : Le frontend attend que le backend soit démarré ET healthy
+    # Cela garantit que l'API est disponible quand le frontend démarre
+    depends_on:
+      backend:
+        condition: service_healthy
+    
+    # Réseau Docker
+    networks:
+      - app-network
+
+# ======================================
+# VOLUMES
+# ======================================
+# Volumes nommés pour la persistance des données
+volumes:
+  # Volume pour les données MySQL
+  # Les données sont stockées par Docker et persistent après "docker-compose down"
+  # Pour supprimer le volume : docker-compose down -v
+  mysql-data:
+    driver: local
+
+# ======================================
+# NETWORKS
+# ======================================
+# Réseau Docker personnalisé pour permettre la communication entre services
+networks:
+  app-network:
+    # Type de réseau : bridge (réseau par défaut pour Docker Compose)
+    driver: bridge
+    # Ce réseau permet aux services de se contacter par leur nom :
+    # - Le backend peut contacter "db:3306"
+    # - Le frontend peut contacter "backend:8080"
+    # - L'isolation réseau améliore la sécurité
+
+# ======================================
+# COMMANDES UTILES
+# ======================================
+# Démarrer tous les services :
+#   docker-compose up -d
+#
+# Voir les logs :
+#   docker-compose logs -f
+#
+# Arrêter les services :
+#   docker-compose down
+#
+# Arrêter ET supprimer les volumes :
+#   docker-compose down -v
+#
+# Reconstruire les images :
+#   docker-compose build
+#
+# Reconstruire et redémarrer :
+#   docker-compose up -d --build
+#
+# Vérifier l'état des services :
+#   docker-compose ps
+#
+# Accéder à un conteneur :
+#   docker exec -it devops-backend sh
