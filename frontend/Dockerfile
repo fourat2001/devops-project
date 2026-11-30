@@ -14,10 +14,9 @@ WORKDIR /app
 COPY package*.json ./
 
 # Installe toutes les dépendances du projet
-# npm ci (clean install) : installation plus rapide et déterministe que npm install
-# Utilise package-lock.json pour garantir les mêmes versions
+# npm install : installation des dépendances depuis package.json
 # --legacy-peer-deps : résout les conflits de dépendances peer (si nécessaire)
-RUN npm ci
+RUN npm install --legacy-peer-deps
 
 # Copie tout le code source de l'application
 # Ceci n'est fait qu'après l'installation des dépendances

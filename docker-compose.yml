@@ -6,8 +6,7 @@
 # - Backend Spring Boot
 # - Frontend Angular
 
-# Version de la syntaxe Docker Compose
-version: '3.8'
+# Note: version n'est plus nécessaire avec Docker Compose v2+
 
 # ======================================
 # SERVICES
