@@ -23,8 +23,8 @@ pipeline {
     // ========================================
     environment {
         // Nom des images Docker (modifiez avec votre nom d'utilisateur DockerHub)
-        DOCKER_IMAGE_BACKEND = 'votre-username/devops-backend'
-        DOCKER_IMAGE_FRONTEND = 'votre-username/devops-frontend'
+        DOCKER_IMAGE_BACKEND = 'fourat2001/devops-backend'
+        DOCKER_IMAGE_FRONTEND = 'fourat2001/devops-frontend'
         
         // Tag de l'image (utilise le numéro de build Jenkins)
         IMAGE_TAG = "${BUILD_NUMBER}"
