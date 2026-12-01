@@ -1,0 +1,31 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║            🔧 SOLUTION AU PROBLÈME DE PORTS 🔧               ║
+║                                                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+PROBLÈME : Les ports 3306, 8080 ou 4200 sont déjà utilisés
+
+SOLUTION : Utilisez le script de nettoyage FORCÉ
+
+┌───────────────────────────────────────────────────────────────┐
+│                                                               │
+│   cd /home/fourat/devops-project                              │
+│   bash force-clean-start.sh                                   │
+│                                                               │
+└───────────────────────────────────────────────────────────────┘
+
+Ce script va :
+✅ Tuer TOUS les processus qui utilisent les ports
+✅ Arrêter et supprimer TOUS les conteneurs Docker
+✅ Nettoyer complètement le système
+✅ Reconstruire les images
+✅ Redémarrer proprement
+
+⏱️  Durée : 10-15 minutes
+
+╔═══════════════════════════════════════════════════════════════╗
+║                 PAS D'AUTRE MANIPULATION ! 🛑                 ║
+╚═══════════════════════════════════════════════════════════════╝
+
+Lancez juste cette commande et attendez !
